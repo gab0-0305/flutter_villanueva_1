@@ -18,7 +18,7 @@ class MainApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (context, child) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Facebook Replication',
+        title: 'Facemash',
         initialRoute: '/home',
         routes: {
           '/home': (context) => const HomeScreen(),

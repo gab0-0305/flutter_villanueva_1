@@ -10,17 +10,19 @@ class NewsfeedScreen extends StatelessWidget {
       padding: EdgeInsets.zero,
       children: const [
         NewsfeedCard(
-          userName: 'Steve Rogers',
+          userName: 'Shaun Henrich R. Villanueva',
           postContent: 'I can do this all day! #AvengersAssemble',
           date: '2 hours ago',
           numOfLikes: 10,
+          profileAsset: 'assets/images/John Cena.png',
         ),
         NewsfeedCard(
-          userName: 'Tony Stark',
+          userName: 'Vebric Godwin R. Villanueva',
           postContent: 'I am Iron Man. #GeniusBillionairePlayboyPhilanthropist',
           date: 'December 1, 2023',
           numOfLikes: 3000,
-          imageAsset: 'assets/images/Image from URL.png',
+          imageAsset: 'assets/images/Tony Stark.png',
+          profileAsset: 'assets/images/Brock Lesnar.png',
         ),
       ],
     );

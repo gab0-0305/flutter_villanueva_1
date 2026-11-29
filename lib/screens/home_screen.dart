@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_villanueva_1/constant.dart';
 import 'package:flutter_villanueva_1/screens/newsfeed_screen.dart';
+import 'package:flutter_villanueva_1/screens/notification_screen.dart';
 import 'package:flutter_villanueva_1/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 2,
         shadowColor: Colors.black26,
         title: CustomText(
-          text: 'Facebook',
+          text: 'Facemash',
           fontSize: 25.sp,
           color: fbPrimary,
           fontFamily: 'Klavika',
@@ -42,10 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
             _selectedIndex = index;
           });
         },
-        children: const [
-          NewsfeedScreen(),
-          Center(child: Text('Notifications')),
-        ],
+        children: const [NewsfeedScreen(), NotificationScreen()],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
@@ -58,10 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _pageController.jumpToPage(index);
         },
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',

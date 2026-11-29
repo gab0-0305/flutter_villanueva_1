@@ -11,6 +11,7 @@ class NewsfeedCard extends StatelessWidget {
     required this.date,
     this.numOfLikes = 0,
     this.imageAsset,
+    this.profileAsset,
   });
 
   final String userName;
@@ -18,6 +19,7 @@ class NewsfeedCard extends StatelessWidget {
   final String date;
   final int numOfLikes;
   final String? imageAsset;
+  final String? profileAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,16 @@ class NewsfeedCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.person),
+                CircleAvatar(
+                  radius: 15.sp,
+                  backgroundColor: Colors.grey[300],
+                  backgroundImage: profileAsset != null
+                      ? AssetImage(profileAsset!)
+                      : null,
+                  child: profileAsset == null
+                      ? const Icon(Icons.person, color: Colors.grey)
+                      : null,
+                ),
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Column(
@@ -60,20 +71,13 @@ class NewsfeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 5.h),
-            CustomText(
-              text: postContent,
-              fontSize: 12.sp,
-              color: Colors.black,
-            ),
+            CustomText(text: postContent, fontSize: 12.sp, color: Colors.black),
             SizedBox(height: 5.h),
             if (imageAsset != null)
               SizedBox(
                 width: double.infinity,
                 height: 280.h,
-                child: Image.asset(
-                  imageAsset!,
-                  fit: BoxFit.cover,
-                ),
+                child: Image.asset(imageAsset!, fit: BoxFit.cover),
               ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
