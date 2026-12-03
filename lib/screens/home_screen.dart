@@ -2,6 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_villanueva_1/constant.dart';
 import 'package:flutter_villanueva_1/screens/newsfeed_screen.dart';
 import 'package:flutter_villanueva_1/screens/notification_screen.dart';
+import 'package:flutter_villanueva_1/screens/profile_screen.dart';
 import 'package:flutter_villanueva_1/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,12 +44,19 @@ class _HomeScreenState extends State<HomeScreen> {
             _selectedIndex = index;
           });
         },
-        children: const [NewsfeedScreen(), NotificationScreen()],
+        children: const [
+          NewsfeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         type: BottomNavigationBarType.fixed,
         selectedItemColor: fbPrimary,
+        showSelectedLabels: false,
+        showUnselectedLabels: false,
+        backgroundColor: Colors.white,
         onTap: (index) {
           setState(() {
             _selectedIndex = index;
@@ -61,6 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );
