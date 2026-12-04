@@ -30,7 +30,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     width: double.infinity,
                     height: 180.h,
                     child: Image.asset(
-                      'assets/images/profile_cover.png',
+                      'assets/images/gabo_cover.jpg',
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -49,7 +49,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           CircleAvatar(
                             radius: 37.w,
                             backgroundImage: const AssetImage(
-                              'assets/images/profile_picture.jpg',
+                              'assets/images/gabo_profile.jpg',
                             ),
                           ),
                           CircleAvatar(
@@ -83,7 +83,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       children: [
                         CustomText(
-                          text: '1M',
+                          text: '69M',
                           fontSize: 12.sp,
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -98,7 +98,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Icon(Icons.circle, size: 3.sp, color: Colors.grey),
                         SizedBox(width: 4.w),
                         CustomText(
-                          text: '1',
+                          text: '420',
                           fontSize: 12.sp,
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -209,7 +209,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return ListView(
       padding: EdgeInsets.zero,
       children: const [
-        _ProfilePostCard(caption: 'LFG', imageAsset: 'assets/images/gta6.webp'),
+        _ProfilePostCard(
+          caption: 'LFG',
+          imageAsset: 'assets/images/gabo_post.jpg',
+        ),
       ],
     );
   }
@@ -264,12 +267,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
         crossAxisSpacing: 6,
         mainAxisSpacing: 6,
       ),
-      itemCount: 6,
+      itemCount: 4,
       itemBuilder: (context, index) {
-        return Image.network(
-          'https://picsum.photos/seed/profile_$index/300/300',
-          fit: BoxFit.cover,
-        );
+        const photos = [
+          'assets/images/gabo_profile.jpg',
+          'assets/images/gabo_post.jpg',
+          'assets/images/gabo_speaker.jpg',
+          'assets/images/gabo_cover.jpg',
+        ];
+        return Image.asset(photos[index], fit: BoxFit.cover);
       },
     );
   }
@@ -298,7 +304,7 @@ class _ProfilePostCard extends StatelessWidget {
                 CircleAvatar(
                   radius: 13.w,
                   backgroundImage: const AssetImage(
-                    'assets/images/profile_picture.jpg',
+                    'assets/images/gabo_profile.jpg',
                   ),
                 ),
                 SizedBox(width: 8.w),
